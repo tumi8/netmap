@@ -41,6 +41,7 @@ failed-patches
 apps/lb/lb
 apps/nmreplay/nmreplay
 apps/tlem/tlem
+apps/tlem-hairpin/tlem-hairpin
 apps/bridge/bridge
 apps/bridge/bridge-b
 apps/pkt-gen/pkt-gen
