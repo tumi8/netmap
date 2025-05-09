@@ -1974,7 +1974,6 @@ retry:
             goto retry;
         }
         nmport_close(a->pa);
-        nmport_close(a->pb);
         do_abort = 1;
         return(NULL);
     }
@@ -1998,7 +1997,6 @@ retry2:
                 goto retry2;
             }
             nmport_close(a->pa);
-            nmport_close(a->pb);
             do_abort = 1;
             return(NULL);
         }
@@ -2042,7 +2040,7 @@ static void
 usage(void)
 {
     fprintf(stderr,
-            "usage: tlem [-v] [-D delay] [-B bps] [-L loss] [-Q qsize] \n"
+            "usage: tlem-hairpin [-v] [-D delay] [-B bps] [-L loss] [-Q qsize] \n"
             "\t[-b burst] [-w wait_time] [-G gateway] -i if\n");
     exit(1);
 }
@@ -2278,7 +2276,7 @@ main(int argc, char **argv)
         DOPT('G', 0),	       /* default gateway */
         DOPT('M', DOPT_CLONE), /* max bw, delay and hold-time */
         DOPT('P', DOPT_CLONE), /* allow dropping to obtain precise delay */
-        DOPT('i', 0),	       /* interface */
+        DOPT('i', 0), /* interface */
         DOPT('O', DOPT_CLONE), /* delay offset */
 #ifdef WITH_MAX_LAG
         DOPT('d', DOPT_CLONE),
@@ -2446,7 +2444,7 @@ main(int argc, char **argv)
      */
     if (server) {
         if (!ifname[0]) {
-            ED("missing interface(s)");
+            ED("missing interface");
             usage();
         }
         if (bp[0].q.burst < 1 || bp[0].q.burst > 8192) {
